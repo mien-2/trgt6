@@ -266,7 +266,7 @@
     // ==========================================
     // 1. 系統設定與狀態變數
     // ==========================================
-    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbyNRYvIstpCib2iPQibz4R2FLvkAevT2yxPELU65MqzHSBp-wVYpGG8rx71U7nJCsjp/exec";
+    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbzEVMPOxVtTxtp_yuWP7kn6xF8-1XB7uBtrtD8RFkE2hcNUhh2QejEpUx_IlWtu0OSE/exec";
     
     let base64ImgA = "";
     let base64ImgB = "";
@@ -473,6 +473,14 @@
           document.getElementById("statusBadge").className = "text-xs font-black px-2.5 py-1 rounded-full bg-amber-400 text-white";
           document.getElementById("statusBadge").textContent = "⏳ 投票倒數中";
           document.getElementById("countdownText").textContent = timeStr;
+
+          // 確保按鈕顯示且進度條隱藏 (若從已開票切回新投票)
+          document.getElementById("voteBtnTextA").classList.remove("hidden");
+          document.getElementById("voteBtnTextB").classList.remove("hidden");
+          document.getElementById("resultBoxA").classList.add("hidden");
+          document.getElementById("resultBoxB").classList.add("hidden");
+          document.getElementById("crownA").classList.add("hidden");
+          document.getElementById("crownB").classList.add("hidden");
 
           // 檢查本機是否已投過票
           const votedChoice = localStorage.getItem("voted_" + currentPollId);
